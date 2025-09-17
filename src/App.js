@@ -1,24 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { useSelector } from 'react-redux';
+import { Card, Container, Row, Col } from 'react-bootstrap';
 
 function App() {
+  const employees = useSelector((state) => state.employees);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Container className="mt-4">
+      <Row>
+        {employees.map((emp) => (
+          <Col key={emp.id} sm={4} className="mb-4">
+            <Card>
+              <Card.Body>
+                <Card.Title>{emp.name}</Card.Title>
+                <Card.Subtitle className="mb-2 text-muted">{emp.role}</Card.Subtitle>
+                <Card.Text>Salary: ₹{emp.salary}</Card.Text>
+              </Card.Body>
+            </Card>
+          </Col>
+        ))}
+      </Row>
+    </Container>
   );
 }
 
